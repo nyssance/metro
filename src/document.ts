@@ -219,7 +219,10 @@ export function connect(
     toEnd: "none"
   }
   const next = (label ? { ...edge, label } : edge) as CanvasEdge
-  return { ...canvas, edges: existing ? canvas.edges.with(canvas.edges.indexOf(existing), next) : [...canvas.edges, next] }
+  return {
+    ...canvas,
+    edges: existing ? canvas.edges.with(canvas.edges.indexOf(existing), next) : [...canvas.edges, next]
+  }
 }
 
 export function disconnect(canvas: CanvasDocument, from: string, to: string): CanvasDocument {
@@ -318,7 +321,11 @@ export function pasteNodes(
     // Groups stay beneath the nodes they contain.
     canvas: {
       ...canvas,
-      nodes: [...nodes.filter((node) => node.type === "group"), ...canvas.nodes, ...nodes.filter((node) => node.type !== "group")],
+      nodes: [
+        ...nodes.filter((node) => node.type === "group"),
+        ...canvas.nodes,
+        ...nodes.filter((node) => node.type !== "group")
+      ],
       edges: [...canvas.edges, ...edges]
     },
     ids: [...renamed.values()]

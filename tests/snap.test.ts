@@ -1,7 +1,7 @@
-import { type Node, NodeChangeset } from "@xyflow/react"
 import { expect, test } from "bun:test"
 
 import { NODE_SNAP_THRESHOLD, snapNodeChanges } from "@nyssance/metro/snap"
+import { type Node, NodeChangeset } from "@xyflow/react"
 
 function node(id: string, position: { x: number; y: number }, size = { w: 100, h: 100 }, parentId?: string): Node {
   return { id, position, parentId, measured: { width: size.w, height: size.h }, data: {} }
@@ -33,11 +33,9 @@ test("centre lines snap too, strictly inside the threshold", () => {
 
   const exactThreshold = drag(["moving", { x: 192, y: 20 }])
   expect(
-    snapNodeChanges(
-      [node("moving", { x: 0, y: 20 }), node("target", { x: 300, y: 600 })],
-      exactThreshold,
-      { threshold: NODE_SNAP_THRESHOLD }
-    )
+    snapNodeChanges([node("moving", { x: 0, y: 20 }), node("target", { x: 300, y: 600 })], exactThreshold, {
+      threshold: NODE_SNAP_THRESHOLD
+    })
   ).toEqual([])
   expect(exactThreshold.getForNode("moving")).toMatchObject([{ position: { x: 192, y: 20 } }])
 })

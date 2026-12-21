@@ -30,7 +30,6 @@ function isProposed(change: PositionChange): change is ProposedChange {
   return change.position !== undefined
 }
 
-
 function absolutePosition(
   node: Node,
   lookup: Map<string, Node>,

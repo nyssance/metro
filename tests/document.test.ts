@@ -194,7 +194,10 @@ test("a copy keeps its arrangement and inner edges, takes what its groups contai
     { id: "copy4-copy2", fromNode: "copy4", toNode: "copy2" }
   ])
   expect(nodesInside(pasted.canvas, "copy1")).toEqual(["copy2", "copy3"])
-  expect(pasteNodes(next, copyNodes(next, ["doubt"]), () => "again").canvas.nodes.at(-1)).toMatchObject({ x: 800, y: 40 })
+  expect(pasteNodes(next, copyNodes(next, ["doubt"]), () => "again").canvas.nodes.at(-1)).toMatchObject({
+    x: 800,
+    y: 40
+  })
   expect(pasteNodes(next, { nodes: [], edges: [] }, () => "x").canvas).toBe(next)
 })
 

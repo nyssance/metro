@@ -1,6 +1,7 @@
+import { expect, test } from "bun:test"
+
 import { SNAP_GRID_SIZE } from "@nyssance/metro/grid"
 import { computeTidyPositions, type TidyEdge, type TidyNode } from "@nyssance/metro/tidy"
-import { expect, test } from "bun:test"
 
 function node(id: string, x: number, y: number, parentId?: string): TidyNode {
   return { id, position: { x, y }, size: { w: 200, h: 120 }, parentId }
