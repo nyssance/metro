@@ -149,7 +149,7 @@ export function putNode(
   const index = canvas.nodes.findIndex((node) => node.id === id)
   if (index !== -1) {
     const { text: _text, file: _file, subpath: _subpath, url: _url, label: _label, ...kept } = canvas.nodes[index]
-    const nodes = canvas.nodes.with(index, { ...kept, ...next } as CanvasNode)
+    const nodes = canvas.nodes.with(index, { ...kept, ...next })
     return { ...canvas, nodes }
   }
   const frame = freeFrame(canvas, next.type)
@@ -183,7 +183,7 @@ export function frameNode(
   const index = canvas.nodes.findIndex((node) => node.id === id)
   if (index === -1) throw new Error(`Unknown node: ${id}`)
   const rounded = Object.fromEntries(Object.entries(frame).map(([side, value]) => [side, Math.round(value)]))
-  return { ...canvas, nodes: canvas.nodes.with(index, { ...canvas.nodes[index], ...rounded } as CanvasNode) }
+  return { ...canvas, nodes: canvas.nodes.with(index, { ...canvas.nodes[index], ...rounded }) }
 }
 
 function edgeBetween(canvas: CanvasDocument, a: string, b: string): CanvasEdge | undefined {
@@ -253,7 +253,7 @@ export function colorNode(canvas: CanvasDocument, id: string, color: string | un
   if (index === -1) throw new Error(`Unknown node: ${id}`)
   if (color !== undefined && !/^([1-6]|#[\da-f]{6})$/i.test(color)) throw new Error(`Invalid colour: ${color}`)
   const { color: _color, ...node } = canvas.nodes[index]
-  return { ...canvas, nodes: canvas.nodes.with(index, (color ? { ...node, color } : node) as CanvasNode) }
+  return { ...canvas, nodes: canvas.nodes.with(index, color ? { ...node, color } : node) }
 }
 
 /**
